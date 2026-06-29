@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aaric's Mailbox for Brianna ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <!-- Animated sky background -->
+  <div class="sky" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="stars">
+      <span class="star"></span><span class="star"></span><span class="star"></span>
+      <span class="star"></span><span class="star"></span><span class="star"></span>
+      <span class="star"></span><span class="star"></span>
+    </div>
+    <div class="petals" aria-hidden="true">
+      <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+      <span class="petal"></span><span class="petal"></span>
+    </div>
+  </div>
+
+  <!-- Music toggle -->
+  <button id="music-toggle" class="pixel-btn music-btn" aria-label="Toggle background music" title="Toggle music">
+    🎵
+  </button>
+
+  <!-- Memory Book link -->
+  <button id="memory-book-btn" class="pixel-btn memory-btn" aria-label="Open Memory Book">
+    📖 Memory Book
+  </button>
+
+  <main class="scene">
+    <header class="title-block">
+      <h1>Aaric's Mailbox for Brianna ❤️</h1>
+      <p class="subtitle">Whenever you miss me, check the mailbox.</p>
+      <p id="new-mail-banner" class="new-mail-banner hidden">You have new mail ❤️</p>
+    </header>
+
+    <!-- Cozy pixel scene -->
+    <div class="world" role="img" aria-label="Cozy pixel art scene with house, trees, flowers, and mailbox">
+      <div class="ground"></div>
+
+      <!-- Trees -->
+      <div class="tree tree-left">
+        <div class="trunk"></div>
+        <div class="leaves"></div>
+      </div>
+      <div class="tree tree-right">
+        <div class="trunk"></div>
+        <div class="leaves"></div>
+      </div>
+
+      <!-- House -->
+      <div class="house">
+        <div class="roof"></div>
+        <div class="walls">
+          <div class="window window-left"></div>
+          <div class="door"></div>
+          <div class="window window-right"></div>
+        </div>
+        <div class="chimney">
+          <div class="smoke"></div>
+        </div>
+      </div>
+
+      <!-- Flowers -->
+      <div class="flower-bed flower-bed-left">
+        <div class="flower"></div><div class="flower"></div><div class="flower"></div>
+      </div>
+      <div class="flower-bed flower-bed-right">
+        <div class="flower"></div><div class="flower"></div><div class="flower"></div>
+      </div>
+
+      <!-- Interactive mailbox -->
+      <button id="mailbox" class="mailbox" aria-label="Open mailbox to receive a love letter">
+        <div class="mailbox-post"></div>
+        <div class="mailbox-body">
+          <div class="mailbox-door">
+            <div class="mailbox-slot"></div>
+          </div>
+          <div id="mailbox-flag" class="mailbox-flag" aria-hidden="true"></div>
+        </div>
+        <span class="mailbox-hint">Click me!</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Letter modal -->
+  <div id="letter-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+    <div class="modal-backdrop"></div>
+    <div class="letter-envelope">
+      <button id="close-letter" class="close-btn" aria-label="Close letter">&times;</button>
+      <div class="letter-paper">
+        <div id="letter-category-badge" class="category-badge hidden"></div>
+        <h2 id="letter-title"></h2>
+        <p id="letter-date" class="letter-date"></p>
+        <div id="letter-content" class="letter-content"></div>
+        <p class="letter-signature">Love, Aaric ❤️</p>
+        <button id="favorite-btn" class="favorite-btn" aria-label="Favorite this letter">
+          <span class="heart">♡</span> Favorite
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Memory Book modal -->
+  <div id="memory-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="memory-title">
+    <div class="modal-backdrop"></div>
+    <div class="memory-book">
+      <button id="close-memory" class="close-btn" aria-label="Close Memory Book">&times;</button>
+      <h2 id="memory-title">📖 Memory Book</h2>
+      <p class="memory-subtitle">Every letter you've discovered</p>
+      <div id="memory-list" class="memory-list"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <a href="/admin-panel/" class="admin-link">Aaric's Admin</a>
+  </footer>
+
+  <script src="{% static 'js/sounds.js' %}"></script>
+  <script src="{% static 'js/api.js' %}"></script>
+  <script src="{% static 'js/mailbox.js' %}"></script>
+</body>
+</html>

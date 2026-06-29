@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Brianna's Mailbox</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body>
+  <div class="admin-container">
+    <!-- Login screen -->
+    <section id="login-section" class="login-section">
+      <div class="login-card">
+        <h1>🔐 Aaric's Admin</h1>
+        <p class="login-subtitle">Write love letters for Brianna</p>
+        <form id="login-form">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" autocomplete="username" required>
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" required>
+          <button type="submit" class="pixel-btn primary">Login</button>
+          <p id="login-error" class="error-msg hidden"></p>
+        </form>
+        <a href="/" class="back-link">← Back to Mailbox</a>
+      </div>
+    </section>
+
+    <!-- Dashboard + letter management -->
+    <section id="admin-section" class="admin-section hidden">
+      <header class="admin-header">
+        <h1>💌 Letter Workshop</h1>
+        <div class="admin-actions">
+          <a href="/" class="pixel-btn small">View Mailbox</a>
+          <button id="logout-btn" class="pixel-btn small danger">Logout</button>
+        </div>
+      </header>
+
+      <!-- Stats dashboard -->
+      <div class="dashboard">
+        <div class="stat-card">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Total Letters</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-unread">0</span>
+          <span class="stat-label">Unread</span>
+        </div>
+        <div class="stat-card wide">
+          <span class="stat-value small" id="stat-last">—</span>
+          <span class="stat-label">Last Letter Added</span>
+        </div>
+      </div>
+
+      <!-- Add / edit form -->
+      <div class="form-card">
+        <h2 id="form-title">Add New Letter</h2>
+        <form id="letter-form">
+          <input type="hidden" id="letter-id">
+          <div class="form-row">
+            <label for="letter-title-input">Title</label>
+            <input type="text" id="letter-title-input" required maxlength="200">
+          </div>
+          <div class="form-row">
+            <label for="letter-date-input">Date Written</label>
+            <input type="date" id="letter-date-input" required>
+          </div>
+          <div class="form-row">
+            <label for="letter-category-input">Category</label>
+            <select id="letter-category-input" required></select>
+          </div>
+          <div class="form-row checkbox-row">
+            <label>
+              <input type="checkbox" id="letter-rare-input">
+              Mark as Rare
+            </label>
+          </div>
+          <div class="form-row">
+            <label for="letter-content-input">Content</label>
+            <textarea id="letter-content-input" rows="8" required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="pixel-btn primary" id="save-btn">Save Letter</button>
+            <button type="button" class="pixel-btn hidden" id="cancel-edit-btn">Cancel Edit</button>
+          </div>
+          <p id="form-message" class="form-message hidden"></p>
+        </form>
+      </div>
+
+      <!-- Letter list -->
+      <div class="list-card">
+        <h2>All Letters</h2>
+        <div id="letters-list" class="letters-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="{% static 'js/api.js' %}"></script>
+  <script src="{% static 'js/admin.js' %}"></script>
+</body>
+</html>
